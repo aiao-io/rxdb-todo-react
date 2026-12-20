@@ -1,6 +1,6 @@
 import { useMemo, useState, type FormEvent } from 'react';
-import type { EntityStaticType } from '@aiao/rxdb';
-import { useFindAll, useRxDB } from '@aiao/rxdb-react';
+import type { EntityStaticType } from '@aiao/rx';
+import { useFindAll, useAiaoRx } from '@aiao/rx-react';
 import { Todo } from './todo';
 
 type Filter = 'all' | 'active' | 'completed';
@@ -8,7 +8,7 @@ type Filter = 'all' | 'active' | 'completed';
 const FILTERS: Filter[] = ['all', 'active', 'completed'];
 
 export function App() {
-  const rxdb = useRxDB();
+  const rx = useAiaoRx();
   const [title, setTitle] = useState('');
   const [filter, setFilter] = useState<Filter>('all');
 
@@ -55,16 +55,16 @@ export function App() {
   async function toggleAll() {
     const targets = todos.filter(todo => todo.completed === allCompleted);
     for (const todo of targets) todo.completed = !allCompleted;
-    await rxdb.entityManager.saveMany(targets);
+    await rx.entityManager.saveMany(targets);
   }
 
   async function clearCompleted() {
-    await rxdb.entityManager.removeMany(completedTodos);
+    await rx.entityManager.removeMany(completedTodos);
   }
 
   return (
     <main className="todo-app">
-      <h1>RxDB Todo</h1>
+      <h1>AiaoRX Todo</h1>
       <form onSubmit={add}>
         <input
           value={title}
