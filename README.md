@@ -14,6 +14,16 @@ npm install
 npm run dev
 ```
 
+## 浏览器测试
+
+用构建产物跑一条用例：新增、完成、删除，刷新后数据还在。
+
+```bash
+npm run build
+npx playwright install chromium
+npm test
+```
+
 ## StackBlitz
 
 https://stackblitz.com/~/github/aiao-io/rxdb-todo-react

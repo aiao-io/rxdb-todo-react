@@ -6,15 +6,16 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview",
+    "preview": "vite preview --port 4173 --strictPort",
+    "test": "playwright test",
     "start": "vite --host"
   },
   "dependencies": {
-    "@aiao/rx": "^0.0.30",
-    "@aiao/rx-adapter-wa-sqlite": "^0.0.30",
-    "@aiao/rx-plugin-graph": "^0.0.30",
-    "@aiao/rx-react": "^0.0.30",
-    "@aiao/utils": "^0.0.30",
+    "@aiao/rx": "^0.0.33",
+    "@aiao/rx-adapter-wa-sqlite": "^0.0.33",
+    "@aiao/rx-plugin-graph": "^0.0.33",
+    "@aiao/rx-react": "^0.0.33",
+    "@aiao/utils": "^0.0.33",
     "comlink": "^4.4.2",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
@@ -22,6 +23,7 @@
     "wa-sqlite": "https://codeload.github.com/rhashimoto/wa-sqlite/tar.gz/2bf1c59d89eb6497535a4217bc62fec68a0bb994"
   },
   "devDependencies": {
+    "@playwright/test": "1.66.1",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.1.2",
